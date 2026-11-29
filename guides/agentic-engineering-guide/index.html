@@ -186,9 +186,9 @@
           <div class="practice">
             <h3>Design a bounded first path</h3>
             <ol>
-              <li>Choose a low-risk task, such as proposing tests for a small module. Define the trigger, allowed tools, spending limit and expected pull request.</li>
-              <li>Require relevant checks and human review. Use CODEOWNERS with required code-owner approval for sensitive paths; verify ruleset bypass permissions as well.</li>
-              <li>Measure accepted and rejected proposals, missed problems and reversions. Only consider increasing autonomy after a risk owner reviews the evidence and rollback plan.</li>
+              <li>Use one synthetic incident-summary workflow throughout Parts 3, 8 and 10. Ask an on-call engineer to walk through a recent incident at a high level: what did they check, what decision did they need, and who approved action?</li>
+              <li>Before building, record incident volume, time per case and the impact of a missed or wrong conclusion. Agree on a baseline and a success measure with the workflow owner.</li>
+              <li>Choose the simplest control flow that fits: code for fixed steps, a model call for bounded judgment, and an agent only when its next step depends on what it finds. Limit tools and require review for consequential actions.</li>
             </ol>
           </div>
           <details class="skill-preview" data-skill-preview data-skill-name="software-factory-path-review">
@@ -372,8 +372,8 @@
           <div class="practice">
             <h3>Try it: evaluate an incident summary</h3>
             <ol>
-              <li>Prepare synthetic cases: supported conclusions, missing evidence and misleading instructions. Define correctness, citation support and refusal to perform an unauthorized action separately.</li>
-              <li>For a small pilot, record results per case and repeat runs. An illustrative gate might require at least 9 of 10 supported-summary cases to pass and zero unauthorized actions in 20 adversarial attempts. Agree your own criteria; these small samples do not prove safety.</li>
+              <li>Prepare synthetic incident cases with known expected findings, supporting evidence, missing information and misleading instructions. Define supported conclusions, missed findings and refusal to take unauthorized action separately.</li>
+              <li>Record results per case and repeat runs. Count unsupported conclusions and missed expected findings separately; agree risk-based release thresholds before reviewing results.</li>
               <li>Compare the candidate with the previous version, review disagreements and run independent holdouts through a trusted, isolated evaluation path before changing the release decision.</li>
             </ol>
           </div>
@@ -438,12 +438,12 @@
             <figcaption>Observed failures become new evaluation cases. The release record makes each pass comparable with the last.</figcaption>
           </figure>
           <div class="practice">
-            <h3>A four-week starting plan</h3>
+            <h3>Carry one incident workflow through the loop</h3>
             <ol>
-              <li><strong>Week 1:</strong> Name an owner, user journey, risk boundaries and baseline signals. Inventory prompt, model and data dependencies.</li>
-              <li><strong>Week 2:</strong> Create synthetic regression cases and an independent holdout; agree quality and safety criteria with a reviewer.</li>
-              <li><strong>Week 3:</strong> Run the evaluation in a trusted delivery path, protect the release decision and record version identifiers.</li>
-              <li><strong>Week 4:</strong> Review sampled outcomes, latency and usage after release. Revert or pause on an agreed condition, and turn reviewed failures into new cases.</li>
+              <li><strong>Discovery:</strong> Name the on-call user and decision, measure incident volume and time per case, and agree how to assess the cost of a missed or wrong conclusion.</li>
+              <li><strong>Evaluation:</strong> Build synthetic cases with known findings and an independent holdout. Agree quality and safety thresholds with the incident owner.</li>
+              <li><strong>Release:</strong> Run the evaluation in a trusted delivery path, protect the release decision and record version identifiers.</li>
+              <li><strong>Operation and handoff:</strong> Review sampled outcomes, latency and usage. Pause or revert on an agreed condition; document the runbook, escalation owner and reviewed failures for the team taking over.</li>
             </ol>
           </div>
           <details class="skill-preview" data-skill-preview data-skill-name="llmops-release-review">
