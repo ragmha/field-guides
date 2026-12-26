@@ -1,8 +1,6 @@
 name: Guide freshness status
 on:
   pull_request:
-  schedule:
-    - cron: "37 7 * * 1"
   workflow_dispatch:
 permissions:
   contents: read

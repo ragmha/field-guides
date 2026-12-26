@@ -9,8 +9,6 @@
 name: Update Knowledge Base
 
 on:
-  schedule:
-    - cron: "0 8 * * *"
   issues:
     types: [closed]
   workflow_dispatch: {}
